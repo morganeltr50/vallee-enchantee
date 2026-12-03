@@ -1,0 +1,10 @@
+VALLÉE ENCHANTÉE — ÉDITION STABLE / AUDIT UI
+
+1. Exporter une sauvegarde dans Mes données avant de mettre à jour.
+2. Remplacer index.html, sw.js, icon.svg, manifest.webmanifest à la racine du dépôt GitHub.
+3. Garder la branche main et les paramètres GitHub Pages existants.
+4. Actualiser Safari, puis fermer et rouvrir l’application iPhone si nécessaire.
+5. Vérifier Accueil, Catalogue, Quêtes, Menus, Mes données.
+
+La clé locale « vallee-enchantee-v1 » est inchangée. Aucun import de sauvegarde Gameloft.
+Les catalogues du jeu restent partiels. L’audit technique ne certifie pas tous les contenus du jeu.

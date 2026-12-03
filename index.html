@@ -94,9 +94,82 @@ body[data-page="captures"] .main>section:not(#captures-v12){display:none!importa
 @media(max-width:740px){#quests-section .toolbar{grid-template-columns:1fr 1fr}#quests-section .toolbar .search{grid-column:span 2}#quest-character{grid-column:span 2}}
 </style><style>/* Le Grand Catalogue ne doit pas être masqué par les règles des pages secondaires. */
 body[data-page="collection"] #catalog-section{display:block!important}
-</style></head>
+</style>
+<style id="edition-stable-ui">
+/* Navigation cohérente : une seule rubrique visible, sans hériter des anciennes règles contradictoires. */
+.main > section {display:none!important}
+body[data-page="home"] #v10-dashboard,
+body[data-page="home"] #worlds-section,
+body[data-page="collection"] #catalog-section,
+body[data-page="quests"] #quests-section,
+body[data-page="settings"] #settings-section,
+body[data-page="tasks"] #tasks-v11,
+body[data-page="animals"] #animals-v4,
+body[data-page="gardening"] #gardening-v4,
+body[data-page="recipes"] #recipes-v4,
+body[data-page="characters"] #characters-v4,
+body[data-page="daily"] #daily-v4,
+body[data-page="sources"] #sources-v4,
+body[data-page="search"] #search-v7,
+body[data-page="resources"] #resources-v7,
+body[data-page="guides"] #guides-v7,
+body[data-page="maps"] #maps-v7,
+body[data-page="fish"] #fish-v8,
+body[data-page="wardrobe"] #wardrobe-v8,
+body[data-page="events"] #events-v8,
+body[data-page="progress"] #progress-v8,
+body[data-page="roadmap"] #roadmap-v9,
+body[data-page="captures"] #captures-v12,
+body[data-page="today"] #today-v14,
+body[data-page="library"] #library-v14,
+body[data-page="assistant"] #assistant-complete,
+body[data-page="verification"] #verification-complete {display:block!important}
+body[data-page="home"] .main>.stats {display:grid!important}
+body:not([data-page="home"]) .main>.stats {display:none!important}
+body[data-page="collection"] #catalog-section .cards {display:grid}
+/* Moins de décoration, plus d'informations utiles. */
+#v10-dashboard {box-shadow:none;padding:15px;margin-bottom:12px}
+#v10-dashboard .v10-shortcuts button {padding:10px;font-size:18px;min-height:64px}
+#v10-dashboard .v10-shortcuts small{display:none}
+#worlds-section{margin-top:12px}
+#worlds-section .expansion{min-height:95px}
+#catalog-section .item p{min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#catalog-section .item-actions button{min-width:34px;min-height:34px}
+#catalog-section .toolbar{gap:8px}
+#catalog-section .tabs{gap:5px}
+#catalog-section .tab{padding:7px 10px}
+#quests-section .quest-card{content-visibility:auto;contain-intrinsic-size:auto 200px}
+#tasks-v11 .v4-card{content-visibility:auto;contain-intrinsic-size:auto 140px}
+/* Focus visible, tailles tactiles et barres non envahissantes. */
+.mobile-nav button{min-height:52px}
+@media(max-width:740px){
+ .main{padding:15px 13px 112px!important}
+ .topbar{margin-bottom:13px}
+ .topbar h2{font-size:19px}
+ .pill{font-size:10px;padding:5px 8px}
+ #v10-dashboard .v10-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #v10-dashboard .v10-shortcuts button{font-size:17px;padding:8px;text-align:center}
+ #v10-dashboard .v10-shortcuts strong{font-size:11px}
+ .stats{gap:7px;margin:9px 0}
+ .stats .stat{padding:10px}
+ .stats .stat strong{font-size:19px}
+ .stats .stat span{font-size:11px}
+ .expansions{gap:8px}
+ .expansion{min-height:88px!important;padding:10px}
+ #catalog-section .item{padding:13px}
+ #catalog-section .toolbar .search{flex:1 0 100%;min-width:0}
+ #catalog-section .toolbar select{flex:1 1 43%;min-width:0}
+ #catalog-section .section-title{align-items:flex-start}
+ #catalog-section .section-title h3{font-size:17px}
+ #catalog-section #add-open{padding:9px 10px;font-size:12px}
+ .mobile-nav{background:#1d132bed;backdrop-filter:blur(14px)}
+ .v10-menu-grid button{min-height:53px;padding:9px}
+ .quest-card .quest-head h4{font-size:17px}
+}
+</style>
+</head>
 <body data-page="home"><div class="layout"><aside class="sidebar"><div class="brand"><div class="mark">✨</div><div><strong>Vallée Enchantée</strong><small>Ton carnet magique</small></div></div><nav class="side-nav" aria-label="Navigation principale"><button class="nav-btn active" data-nav="home">🏰 &nbsp;Accueil</button><button class="nav-btn" data-nav="collection">📚 &nbsp;Explorer le catalogue</button><button class="nav-btn" data-nav="quests">🗝️ &nbsp;Journal des quêtes</button><button class="nav-btn" data-nav="animals">🐿️  Animaux et horaires</button><button class="nav-btn" data-nav="gardening">🌱  Cultures et biomes</button><button class="nav-btn" data-nav="recipes">🍲  Livre de recettes</button><button class="nav-btn" data-nav="characters">👑  Personnages</button><button class="nav-btn" data-nav="daily">✅  Mon quotidien</button><button class="nav-btn" data-nav="captures">📸  Importer mes captures</button><button class="nav-btn" data-nav="tasks">📋  Mes listes de tâches</button><button class="nav-btn" data-nav="sources">🔎 &nbsp;Encyclopédie & sources</button><button class="nav-btn" data-nav="search">🔍 &nbsp;Recherche globale</button><button class="nav-btn" data-nav="resources">💎 &nbsp;Ressources & lieux</button><button class="nav-btn" data-nav="guides">📖 &nbsp;Index des quêtes</button><button class="nav-btn" data-nav="maps">🗺️ &nbsp;Cartes et biomes</button><button class="nav-btn" data-nav="fish">🐟 &nbsp;Poissons</button><button class="nav-btn" data-nav="wardrobe">🛋️ &nbsp;Collections & tenues</button><button class="nav-btn" data-nav="events">🎉 &nbsp;Événements</button><button class="nav-btn" data-nav="roadmap">🗓️ &nbsp;Feuille de route</button><button class="nav-btn" data-nav="progress">📊 &nbsp;Tableau de bord</button><button class="nav-btn" data-nav="settings">⚙️ &nbsp;Mes données</button></nav><div class="side-bottom">🌙 Gratuit · Sans compte · Non officiel<br>Édition complète — quêtes et filtres améliorés</div></aside><main class="main"><div class="topbar"><h2 id="page-title">Mon royaume enchanté</h2><span class="pill">✦ 100 % gratuit</span></div><section id="v10-dashboard" aria-label="Accès rapides" class="v10-dashboard">
-<div class="v10-subhead"><h3>✨ Mon grimoire magique</h3><span>Édition complète · Carnet enrichi</span></div>
+<div class="v10-subhead"><h3>✨ Mon grimoire magique</h3><span>Carnet pratique · Navigation simplifiée</span></div>
 <p class="small-note">Accède à tes guides, aux animaux du jour et aux nouveautés. Les données restent en cours de vérification.</p>
 <div class="v10-shortcuts">
 <button data-goto="quests">🗝️ <strong>Mes quêtes</strong><small>Étapes et suivi</small></button>

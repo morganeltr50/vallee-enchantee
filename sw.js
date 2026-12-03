@@ -1,5 +1,6 @@
-const CACHE='vallee-enchantee-edition-complete-20261124-catalogue-visible';
-const ASSETS=['./','./index.html','./icon.svg','./manifest.webmanifest'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
-self.addEventListener('activate',e=>{e.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('vallee-enchantee-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})())});
-self.addEventListener('fetch',e=>{const req=e.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;const eligible=ASSETS.some(a=>new URL(a,self.registration.scope).pathname===url.pathname);if(!eligible)return;e.respondWith((async()=>{try{const response=await fetch(req);if(response.ok){const cache=await caches.open(CACHE);await cache.put(req,response.clone())}return response}catch(e){return await caches.match(req)||Response.error()}})())});
+/* Vallée Enchantée — édition stable : réseau d'abord pour les pages, cache de secours hors ligne. */
+const CACHE='vallee-enchantee-stable-20261203';
+const FILES=['./','./index.html','./icon.svg','./manifest.webmanifest'];
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.allSettled(FILES.map(url=>cache.add(url)));await self.skipWaiting()})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('vallee-enchantee-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
+self.addEventListener('fetch',event=>{const r=event.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;if(r.mode==='navigate'){event.respondWith((async()=>{try{const fresh=await fetch(r,{cache:'no-store'});if(fresh.ok){const cache=await caches.open(CACHE);await cache.put('./index.html',fresh.clone())}return fresh}catch(e){return await caches.match('./index.html')||Response.error()}})())}else{event.respondWith((async()=>{try{const fresh=await fetch(r);if(fresh.ok){const cache=await caches.open(CACHE);await cache.put(r,fresh.clone())}return fresh}catch(e){return await caches.match(r)||Response.error()}})())}});
